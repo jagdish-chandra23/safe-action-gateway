@@ -1,0 +1,12 @@
+services:
+  gateway:
+    build: .
+    image: safe-action-gateway:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
